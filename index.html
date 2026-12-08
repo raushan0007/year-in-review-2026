@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raushan's 2026 — A Year of Building</title>
+<meta name="description" content="Raushan Kumar Gupta's 2026 in review: keeping hospital imaging online and shipping 24 projects in public.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1517;--panel:#12252a;--teal:#2dd4bf;--amber:#fbbf24;--ink:#e6f4f1;--muted:#9fb8b4;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 20px;position:relative}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(45,212,191,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.07) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.hero h1{font-size:clamp(64px,22vw,180px);font-weight:800;line-height:.9;background:linear-gradient(135deg,var(--teal),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,4.6vw,26px);text-align:center;max-width:620px;margin-top:20px;color:var(--ink)}
+.hero .tag{color:var(--teal);font-size:14px;margin-bottom:18px}
+.hint{position:absolute;bottom:22px;color:var(--muted);font-size:14px;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.stat{background:var(--panel);border:1px solid #1f3d43;border-radius:14px;padding:14px 18px;text-align:center;min-width:130px}
+.stat b{display:block;font-size:30px;color:var(--amber)}
+.stat span{font-size:14px;color:var(--muted)}
+.card-wrap{width:100%;max-width:560px;perspective:1400px}
+.card{position:relative;width:100%;min-height:440px;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer;border:0;background:none;color:inherit;text-align:left;font:inherit;display:block}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;background:var(--panel);border:1px solid #1f3d43;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#16332f,#221d0d);border-color:#3b3a1f}
+.month{color:var(--teal);font-size:14px}
+.num{font-size:clamp(48px,15vw,84px);font-weight:800;color:var(--amber);line-height:1;margin:18px 0 4px}
+.unit{color:var(--muted);font-size:15px}
+.face h2{font-size:clamp(24px,6.4vw,32px);line-height:1.15;margin-top:18px}
+.face p{font-size:18px;line-height:1.5;color:var(--ink);margin-top:12px}
+.tap{margin-top:auto;padding-top:18px;font-size:15px;color:var(--amber);display:flex;align-items:center;gap:8px}
+.tap::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(251,191,36,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
+.back .label{color:var(--amber);font-size:14px}
+.back blockquote{font-size:19px;line-height:1.55;margin-top:16px}
+.back a{color:var(--teal);word-break:break-word;font-size:15px;margin-top:auto;padding-top:16px}
+.idx{position:absolute;top:20px;right:22px;color:var(--muted);font-size:13px}
+.end h2{font-size:clamp(34px,10vw,64px);text-align:center;font-weight:800}
+.end p{max-width:560px;text-align:center;font-size:19px;line-height:1.55;margin-top:18px;color:var(--ink)}
+.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.links a{color:var(--bg);background:var(--teal);padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.links a.alt{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--amber));width:0;z-index:5}
+.foot{color:var(--muted);font-size:13px;margin-top:34px;text-align:center}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.hint,.tap::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="tag mono">RAUSHAN KUMAR GUPTA · YEAR IN REVIEW</div>
+  <h1>2026</h1>
+  <p>The year I kept hospital imaging online and started building in public.</p>
+  <div class="stats">
+    <div class="stat"><b>165+</b><span>hospitals' PACS kept running</span></div>
+    <div class="stat"><b>24</b><span>projects shipped in public</span></div>
+    <div class="stat"><b>7</b><span>moments in this story</span></div>
+  </div>
+  <div class="hint">Scroll ↓ · tap any card to flip it</div>
+</section>
+
+<main id="moments"></main>
+
+<section class="end">
+  <div class="grid-bg"></div>
+  <h2>Thanks for scrolling through my year.</h2>
+  <p>Thirteen years in infrastructure taught me to trace a failure to its root cause. 2026 taught me to show the work. Here's to more of both in 2027.</p>
+  <div class="links">
+    <a href="https://raushan0007.github.io/portfolio/">See my portfolio</a>
+    <a class="alt" href="https://github.com/raushan0007">GitHub</a>
+  </div>
+  <div class="foot">Built with help from Claude · All moments are from my own 2026 projects</div>
+</section>
+
+<script>
+const moments=[
+ {month:"ALL YEAR",num:"165+",unit:"government hospitals in Bihar",title:"Keeping a statewide PACS alive",line:"Patching, backups, database health and escalations for the PACS I deployed across PHC, CHC and Sadar hospitals.",learned:"The quiet work matters most: radiologists only notice the archive when images stop flowing, so restore tests and monitoring come first.",link:"https://raushan0007.github.io/portfolio/"},
+ {month:"SEPTEMBER",num:"15 Sep",unit:"Doctor Conference 2026, Patna",title:"My first website on GitHub",line:"A one-page site where doctors could see the program and RSVP, with every change saved in Git.",learned:"Putting code on GitHub means anyone can read it, and every change is saved with a note so I can go back.",link:"https://medicon-navy.vercel.app/"},
+ {month:"SEPTEMBER",num:"1",unit:"poster + 1 animated promo",title:"Byte Club: Code & Pizza Hack Night",line:"A promo image and short video for a campus coding club, made with Gemini.",learned:"Precise, scene-level prompts matter most, including the exact headline and schedule text.",link:"https://app.joinhandshake.com/profiles/qa6uyr"},
+ {month:"NOVEMBER",num:"0",unit:"stored bot tokens",title:"Kudos Bot ships in Slack",line:"A /compliment Slack app running on a Cloudflare Worker, granted only the commands scope.",learned:"Replying inside the slash command's HTTP response meant the app never needed chat:write or a stored token. Least privilege by design.",link:"https://app.joinhandshake.com/profiles/qa6uyr"},
+ {month:"NOVEMBER",num:"30,903",unit:"survey responses analysed",title:"Why juniors trust AI tools least",line:"Favorable views of AI tools rose from 51% at 0–2 years of experience to 71% at 21+ years.",learned:"I cut a finding that didn't hold up. Non-use was U-shaped, not a straight line, so the claim had to go.",link:"https://app.joinhandshake.com/profiles/qa6uyr"},
+ {month:"NOVEMBER",num:"70–80%",unit:"the wording the data supports",title:"Checking Waymo's 82% claim",line:"I rebuilt the 82% by hand, then switched off each benchmark adjustment: 79%, 74%, 69%.",learned:"A 13-point spread means the safe wording is “roughly 70 to 80% fewer”, and a claim resting on 2 crashes should be left out.",link:"https://app.joinhandshake.com/profiles/qa6uyr"},
+ {month:"DECEMBER",num:"16",unit:"facts, each traced to a source",title:"Picking a cloud PACS for a pilot",line:"PostDICOM vs Medicai for a small imaging centre my team supports, every fact labelled Stated or Unknown.",learned:"When a vendor's own page says both 15% and 20%, the honest answer is Unknown.",link:"https://app.joinhandshake.com/profiles/qa6uyr"}
+];
+const host=document.getElementById('moments');
+moments.forEach((m,i)=>{
+  const s=document.createElement('section');
+  s.innerHTML=`<div class="grid-bg"></div><div class="card-wrap">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" aria-label="${m.title}. Tap to flip and read what I learned.">
+   <div class="face front"><span class="idx mono">${i+1}/${moments.length}</span>
+    <div class="month mono">${m.month}</div>
+    <div class="num">${m.num}</div><div class="unit">${m.unit}</div>
+    <h2>${m.title}</h2><p>${m.line}</p>
+    <div class="tap">Tap to flip: what I learned</div></div>
+   <div class="face back"><span class="idx mono">${i+1}/${moments.length}</span>
+    <div class="label mono">WHAT I LEARNED</div>
+    <blockquote>${m.learned}</blockquote>
+    <a href="${m.link}" target="_blank" rel="noopener">See the project ↗</a>
+    <div class="tap">Tap to flip back</div></div>
+  </div></div>`;
+  host.appendChild(s);
+});
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('click',e=>{ if(e.target.closest('a')) return; c.classList.toggle('flipped'); c.setAttribute('aria-pressed',c.classList.contains('flipped')); });
+  c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); c.click();} });
+});
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+</script>
+</body>
+</html>
